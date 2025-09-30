@@ -1,0 +1,162 @@
+/* Sinematik koyu tema */
+.bg-dark {
+    background-color: #121212 !important;
+    margin: 0;
+    padding: 0;
+}
+
+/* Film kartları */
+.movie-card {
+    background-color: #1e1e1e;
+    border: none;
+    border-radius: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.movie-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* Film posteri */
+.movie-poster {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+/* Detay butonu */
+.btn-movie {
+    font-weight: 600;
+    padding: 8px 16px;
+    font-size: 0.95rem;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-movie:hover {
+    transform: scale(1.05);
+    background-color: #c82333;
+}
+
+/* PDF oluştur butonu */
+.btn-pdf {
+    font-weight: 600;
+    padding: 8px 16px;
+    font-size: 0.95rem;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-pdf:hover {
+    transform: scale(1.05);
+    background-color: #c82333;
+}
+
+/* Gri metin */
+.text-gray {
+    color: #b0b0b0;
+    font-size: 0.9rem;
+}
+
+/* No movies card */
+.no-movies-card {
+    background-color: #1e1e1e;
+    border: none;
+    border-radius: 12px;
+    transition: box-shadow 0.3s ease;
+}
+
+.no-movies-card:hover {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* Add movie button */
+.btn-add-movie {
+    font-weight: 600;
+    padding: 8px 16px;
+    font-size: 0.95rem;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-add-movie:hover {
+    transform: scale(1.05);
+    background-color: #c82333;
+}
+
+/* Typography */
+h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2rem;
+}
+
+/* Responsive ayarlar */
+@media (max-width: 992px) {
+    h2 {
+        font-size: 1.8rem;
+    }
+
+    .movie-poster {
+        aspect-ratio: 3 / 4;
+    }
+
+    .btn-movie, .btn-pdf, .btn-add-movie {
+        padding: 7px 14px;
+        font-size: 0.9rem;
+    }
+
+    .text-gray {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 768px) {
+    h2 {
+        font-size: 1.6rem;
+    }
+
+    .movie-card {
+        margin-bottom: 1rem;
+    }
+
+    .movie-poster {
+        max-height: 350px;
+    }
+
+    .no-movies-card {
+        margin: 0 10px;
+    }
+
+    .btn-movie, .btn-pdf, .btn-add-movie {
+        padding: 6px 12px;
+        font-size: 0.85rem;
+    }
+
+    .text-gray {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 576px) {
+    h2 {
+        font-size: 1.4rem;
+    }
+
+    .movie-poster {
+        max-height: 300px;
+    }
+
+    .no-movies-card {
+        margin: 0 8px;
+    }
+
+    .btn-movie, .btn-pdf, .btn-add-movie {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+    }
+
+    .text-gray {
+        font-size: 0.75rem;
+    }
+}

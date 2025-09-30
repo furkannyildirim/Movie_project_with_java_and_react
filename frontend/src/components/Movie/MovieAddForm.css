@@ -1,0 +1,29 @@
+/* Modal içeriği arka planını biraz daha koyultalım */
+.modal-content {
+    background-color: #121212 !important;
+    color: white !important;
+    border-radius: 12px;
+}
+
+/* Butonu ortaya almak için ekstra margin */
+.submit-btn-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+/* Inputlar biraz daha yuvarlak olsun */
+.form-control {
+    border-radius: 8px;
+    background-color: #222;
+    color: white;
+    border: 1px solid #444;
+}
+
+/* Input focus olduğunda */
+.form-control:focus {
+    background-color: #333;
+    border-color: #007bff;
+    box-shadow: none;
+    color: white;
+}

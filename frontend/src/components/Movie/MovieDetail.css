@@ -1,0 +1,80 @@
+/* Sinematik koyu tema */
+.bg-dark {
+    background-color: #1a1a1a !important;
+}
+
+.movie-card {
+    background-color: #2a2a2a;
+    border: none;
+    border-radius: 10px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.movie-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* Input alanları */
+.form-control.bg-dark {
+    background-color: #333;
+    border-color: #555;
+    color: #fff;
+}
+
+.form-control.bg-dark:focus {
+    background-color: #333;
+    border-color: #dc3545; /* Kırmızı vurgu */
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+/* Buton */
+.btn-movie {
+    font-weight: bold;
+    transition: transform 0.2s;
+}
+
+.btn-movie:hover {
+    transform: scale(1.05);
+}
+
+/* Görsel önizleme */
+.img-preview {
+    max-width: 150px;
+    max-height: 200px;
+    object-fit: cover;
+    border-radius: 5px;
+    border: 2px solid #555;
+}
+
+/* Film posteri */
+.movie-poster {
+    height: 300px;
+    object-fit: cover;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+/* Gri metin */
+.text-gray {
+    color: #b0b0b0;
+}
+
+/* Hero bölümü */
+.hero-section {
+    position: relative;
+    height: 60vh;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to top, rgba(26, 26, 26, 0.9), rgba(26, 26, 26, 0.3));
+}

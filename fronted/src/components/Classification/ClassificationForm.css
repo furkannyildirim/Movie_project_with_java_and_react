@@ -1,0 +1,119 @@
+/* Sinematik koyu tema */
+.bg-dark {
+    background-color: #121212 !important;
+    margin: 0;
+    padding: 0;
+}
+
+/* Eşleştirme ekleme kartı */
+.classification-add-card {
+    background-color: #1e1e1e;
+    border: none;
+    border-radius: 12px;
+    transition: box-shadow 0.3s ease;
+}
+
+.classification-add-card:hover {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* Form inputları (select dahil) */
+.form-control-dark {
+    background-color: #2a2a2a;
+    border: 1px solid #444;
+    color: #fff;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 0.95rem;
+    width: 100%;
+    font-family: 'Roboto', sans-serif;
+}
+
+.form-control-dark:focus {
+    background-color: #2a2a2a;
+    border-color: #28a745;
+    box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+    color: #fff;
+}
+
+.form-control-dark option {
+    background-color: #2a2a2a;
+    color: #fff;
+}
+
+/* Buton */
+.btn-add-classification {
+    font-weight: 600;
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    font-family: 'Roboto', sans-serif;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-add-classification:hover {
+    transform: scale(1.05);
+    background-color: #218838;
+}
+
+/* Etiketler */
+.form-label {
+    color: #fff;
+    font-weight: 500;
+    font-size: 0.95rem;
+    font-family: 'Roboto', sans-serif;
+}
+
+/* Başlık */
+h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.8rem;
+}
+
+/* Responsive ayarlar */
+@media (max-width: 768px) {
+    .classification-add-card {
+        border-radius: 10px;
+        margin: 0 10px;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .form-control-dark {
+        font-size: 0.9rem;
+        padding: 8px;
+    }
+
+    .btn-add-classification {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+    }
+
+    .form-label {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .classification-add-card {
+        margin: 0 8px;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+    }
+
+    .form-control-dark {
+        font-size: 0.85rem;
+    }
+
+    .btn-add-classification {
+        padding: 8px 14px;
+        font-size: 0.85rem;
+    }
+
+    .form-label {
+        font-size: 0.85rem;
+    }
+}
