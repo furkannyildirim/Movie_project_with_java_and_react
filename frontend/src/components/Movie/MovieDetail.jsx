@@ -1,34 +1,41 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
-import { Container, Card, Button, Spinner, Alert, Row, Col } from "react-bootstrap";
+import { Container, Card, Spinner, Alert, Row, Col } from "react-bootstrap";
 import axios from "axios";
 import './MovieDetail.css';
-
-const baseURL = "/movie";
+import ErrorComponent from "../ErrorComponent.jsx";
 
 const MovieDetail = () => {
     const { id } = useParams();
     const [movie, setMovie] = useState(null);
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState("");
-
-    useEffect(() => {
-        getMovieDetails();
-    }, [id]);
+    const [error, setError] = useState(null);
 
     const getMovieDetails = async () => {
         try {
             setLoading(true);
-            const res = await axios.get(`${baseURL}/${id}`);
+            const res = await axios.get(`http://localhost:8080/movie/get/${id}`);
+            if (!res.data || typeof res.data !== 'object') {
+                throw new Error("Invalid movie data received");
+            }
             setMovie(res.data);
-            setError("");
+            console.log(res.data); // Log res.data instead of movie
+            setError(null);
         } catch (err) {
-            console.error("Movie API error:", err);
-            setError("Film detayları yüklenirken bir hata oluştu.");
+            const errorData = {
+                status: err.response?.status || 500,
+                error: err.response?.data?.error || err.response?.statusText || "Error",
+                message: err.response?.data?.message || err.message || "An error occurred while fetching movie details.",
+            };
+            setError(errorData);
         } finally {
             setLoading(false);
         }
     };
+
+    useEffect(() => {
+        getMovieDetails();
+    }, [id]);
 
     if (loading) {
         return (
@@ -40,105 +47,79 @@ const MovieDetail = () => {
 
     if (error) {
         return (
-            <Container className="py-5">
-                <Alert variant="danger" className="text-center">
-                    {error}
-                </Alert>
-            </Container>
+            <ErrorComponent
+                status={error.status}
+                error={error.error}
+                message={error.message}
+            />
         );
     }
 
     if (!movie) {
         return (
-            <Container className="py-5">
-                <Alert variant="warning" className="text-center">
-                    Film bulunamadı.
+            <Container fluid className="py-4 py-md-5">
+                <Alert variant="warning" className="text-center rounded-3">
+                    Movie not found.
                 </Alert>
             </Container>
         );
     }
 
+    const imageUrl = movie.imageUrl
+        ? movie.imageUrl.startsWith('http')
+            ? movie.imageUrl
+            : `http://localhost:8080${movie.imageUrl}`
+        : "https://via.placeholder.com/300x450?text=Film+Poster";
+
     return (
         <div className="bg-dark min-vh-100">
-            {/* Hero Bölümü */}
             <div
                 className="hero-section"
                 style={{
-                    backgroundImage: `url(${movie.imageUrl || "https://via.placeholder.com/1920x600?text=Film+Arka+Plan"})`,
+                    backgroundImage: `url(${imageUrl || "https://via.placeholder.com/1920x600?text=Film+Arka+Plan"})`,
                 }}
             >
                 <div className="hero-overlay">
-                    <Container className="h-100 d-flex align-items-center">
+                    <Container fluid className="h-100 d-flex align-items-center">
                         <div>
-                            <h1 className="text-white display-3 font-weight-bold">{movie.title}</h1>
-                            <p className="text-white lead mb-4" style={{ maxWidth: "600px" }}>
-                                {movie.description || "Bu film hakkında kısa bir açıklama. Dramatik sahneler, etkileyici hikayeler ve daha fazlası seni bekliyor!"}
+                            <h1 className="text-white fw-bold">
+                                {movie.title || "Unknown Title"}
+                            </h1>
+                            <p className="text-white lead mb-4">
+                                {movie.description ||
+                                    "A brief description of this movie. Dramatic scenes, captivating stories, and much more await you!"}
                             </p>
-                            <div className="d-flex gap-3">
-                                <Button variant="danger" size="lg" className="btn-movie">
-                                    ▶ Oynat
-                                </Button>
-                                <Button variant="secondary" size="lg" className="btn-movie">
-                                    + Listeme Ekle
-                                </Button>
-                            </div>
                         </div>
                     </Container>
                 </div>
             </div>
 
-            {/* Detaylar Bölümü */}
-            <Container className="py-5">
-                <Row>
-                    <Col md={4}>
+            <Container fluid className="py-4 py-md-5">
+                <Row className="justify-content-center">
+                    <Col xs={12} sm={10} md={4} lg={3}>
                         <Card className="movie-card shadow-sm">
                             <Card.Img
                                 variant="top"
-                                src={movie.imageUrl || "https://via.placeholder.com/300x450?text=Film+Afişi"}
-                                alt={movie.title}
+                                src={imageUrl}
+                                alt={movie.title || "Movie Poster"}
                                 className="movie-poster"
                             />
                         </Card>
                     </Col>
-                    <Col md={8}>
+                    <Col xs={12} sm={10} md={8} lg={6}>
                         <Card className="movie-card shadow-sm">
-                            <Card.Body>
-                                <Card.Title className="text-white">Film Detayları</Card.Title>
+                            <Card.Body className="p-3 p-md-4">
+                                <Card.Title className="text-white fw-bold mb-3">
+                                    Movie Details
+                                </Card.Title>
                                 <Card.Text className="text-gray">
-                                    <strong>Yönetmen:</strong> {movie.director || "Bilinmiyor"} <br />
-                                    <strong>Yıl:</strong> {movie.year || "N/A"} <br />
-                                    <strong>Tür:</strong> {movie.genre || "Bilinmiyor"} <br />
-                                    <strong>Süre:</strong> {movie.duration || "N/A"} <br />
-                                    <strong>Oyuncular:</strong> {movie.cast || "Bilinmiyor"} <br />
+                                    <strong>Director:</strong> {movie.director || "Bilinmiyor"} <br />
+                                    <strong>Year:</strong> {movie.year || "N/A"} <br />
+                                    <strong>Duration:</strong> {movie.duration || "135"} <br />
                                 </Card.Text>
                             </Card.Body>
                         </Card>
                     </Col>
-                </Row>
-
-                {/* Benzer Filmler (Opsiyonel) */}
-                <h3 className="text-white mt-5 mb-4">Benzer Filmler</h3>
-                <Row xs={1} md={3} lg={4} className="g-4">
-                    {/* Örnek placeholder filmler */}
-                    {[
-                        { id: 1, title: "Örnek Film 1", imageUrl: "https://via.placeholder.com/300x450" },
-                        { id: 2, title: "Örnek Film 2", imageUrl: "https://via.placeholder.com/300x450" },
-                        { id: 3, title: "Örnek Film 3", imageUrl: "https://via.placeholder.com/300x450" },
-                    ].map((similarMovie) => (
-                        <Col key={similarMovie.id}>
-                            <Card className="movie-card h-100 shadow-sm">
-                                <Card.Img
-                                    variant="top"
-                                    src={similarMovie.imageUrl}
-                                    alt={similarMovie.title}
-                                    className="movie-poster"
-                                />
-                                <Card.Body>
-                                    <Card.Title className="text-white">{similarMovie.title}</Card.Title>
-                                </Card.Body>
-                            </Card>
-                        </Col>
-                    ))}
                 </Row>
             </Container>
         </div>

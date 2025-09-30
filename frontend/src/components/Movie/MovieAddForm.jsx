@@ -1,20 +1,18 @@
 import { useState } from "react";
-import { Button, Card, Container, Form, Modal } from "react-bootstrap";
+import { Button, Card, Container, Form, Alert, Col, Row } from "react-bootstrap";
 import axios from "axios";
 import './MovieAddForm.css';
-
-const baseURL = "/movie/add"; // sabit URL kullandık
+import ErrorComponent from "../ErrorComponent.jsx";
 
 const MovieAddForm = () => {
-    const [show, setShow] = useState(true);
-    const handleClose = () => setShow(false);
-
     const [formData, setFormData] = useState({
         title: "",
         director: "",
         year: "",
         imageFile: null,
     });
+    const [error, setError] = useState(null);
+    const [success, setSuccess] = useState("");
 
     const handleChange = (e) => {
         const { name, value, files } = e.target;
@@ -29,98 +27,138 @@ const MovieAddForm = () => {
         e.preventDefault();
 
         if (!formData.title || !formData.director || !formData.year) {
-            alert("Lütfen tüm alanları doldurun!");
+            setError("Lütfen tüm alanları doldurun!");
+            setSuccess("");
             return;
         }
 
         try {
-            // FormData objesi oluşturuyoruz dosya için
             const data = new FormData();
             data.append("title", formData.title);
             data.append("director", formData.director);
             data.append("year", formData.year);
             if (formData.imageFile) {
-                data.append("imageFile", formData.imageFile);
+                data.append("image", formData.imageFile);
             }
 
-            await axios.post(baseURL, data, {
+            await axios.post("http://localhost:8080/movie/add", data, {
                 headers: { "Content-Type": "multipart/form-data" },
             });
 
-            alert("Film başarıyla eklendi!");
-            handleClose();
+            setSuccess("Film başarıyla eklendi!");
+            setError("");
             setFormData({ title: "", director: "", year: "", imageFile: null });
         } catch (err) {
             console.error("Hata:", err);
-            alert("Bir hata oluştu.");
+            const errorData = {
+                status: err.response?.status || 500,
+                error: err.response?.data?.error || err.response?.statusText || "Error",
+                message: err.response?.data?.message || err.message || "An error occurred while fetching movie details.",
+            };
+            setError(errorData);
+            setSuccess("");
         }
     };
 
+    if (error) {
+        return (
+            <ErrorComponent
+                status={error.status}
+                error={error.error}
+                message={error.message}
+            />
+        );
+    }
+
     return (
-        <>
-            <Modal show={show} onHide={handleClose} centered backdrop="static" keyboard={false}>
-                <Modal.Header closeButton>
-                    <Modal.Title>🎬 Yeni Film Ekle</Modal.Title>
-                </Modal.Header>
-                <Modal.Body className="bg-dark text-white">
-                    <Form onSubmit={handleSubmit}>
-                        <Form.Group className="mb-3" controlId="formTitle">
-                            <Form.Label>Başlık</Form.Label>
-                            <Form.Control
-                                type="text"
-                                placeholder="Film adı girin"
-                                name="title"
-                                value={formData.title}
-                                onChange={handleChange}
-                                required
-                            />
-                        </Form.Group>
+        <div className="bg-dark min-vh-100 d-flex align-items-center">
+            <Container className="py-4 py-md-5">
+                <Row className="justify-content-center">
+                    <Col xs={12} sm={10} md={8} lg={6}>
+                        <Card className="movie-add-card shadow-lg">
+                            <Card.Body className="p-4 p-md-5">
+                                <h2 className="text-white text-center mb-4 fw-bold">
+                                    🎬 Yeni Film Ekle
+                                </h2>
+                                {error && (
+                                    <Alert variant="danger" className="rounded-3">
+                                        {error}
+                                    </Alert>
+                                )}
+                                {success && (
+                                    <Alert variant="success" className="rounded-3">
+                                        {success}
+                                    </Alert>
+                                )}
+                                <Form onSubmit={handleSubmit}>
+                                    <Form.Group className="mb-3" controlId="formTitle">
+                                        <Form.Label>Başlık</Form.Label>
+                                        <Form.Control
+                                            type="text"
+                                            placeholder="Film adı girin"
+                                            name="title"
+                                            value={formData.title}
+                                            onChange={handleChange}
+                                            required
+                                            className="form-control-dark"
+                                        />
+                                    </Form.Group>
 
-                        <Form.Group className="mb-3" controlId="formDirector">
-                            <Form.Label>Yönetmen</Form.Label>
-                            <Form.Control
-                                type="text"
-                                placeholder="Yönetmen adı"
-                                name="director"
-                                value={formData.director}
-                                onChange={handleChange}
-                                required
-                            />
-                        </Form.Group>
+                                    <Form.Group className="mb-3" controlId="formDirector">
+                                        <Form.Label>Yönetmen</Form.Label>
+                                        <Form.Control
+                                            type="text"
+                                            placeholder="Yönetmen adı"
+                                            name="director"
+                                            value={formData.director}
+                                            onChange={handleChange}
+                                            required
+                                            className="form-control-dark"
+                                        />
+                                    </Form.Group>
 
-                        <Form.Group className="mb-3" controlId="formYear">
-                            <Form.Label>Yıl</Form.Label>
-                            <Form.Control
-                                type="number" // Sayısal giriş için number tipi kullanıyoruz
-                                placeholder="2024"
-                                name="year"
-                                value={formData.year}
-                                onChange={handleChange}
-                                required
-                                min="1900" // Minimum değer 1900, daha mantıklı bir tarih aralığı
-                                max="2100" // Maksimum değer 2100
-                            />
-                        </Form.Group>
+                                    <Form.Group className="mb-3" controlId="formYear">
+                                        <Form.Label>Yıl</Form.Label>
+                                        <Form.Control
+                                            type="number"
+                                            placeholder="2024"
+                                            name="year"
+                                            value={formData.year}
+                                            onChange={handleChange}
+                                            required
+                                            min="1900"
+                                            max="2100"
+                                            className="form-control-dark"
+                                        />
+                                    </Form.Group>
 
-                        <Form.Group controlId="formFile" className="mb-4">
-                            <Form.Label>Film Posteri Seç (Dosyadan)</Form.Label>
-                            <Form.Control
-                                type="file"
-                                accept="image/*"
-                                name="imageFile"
-                                onChange={handleChange}
-                            />
-                        </Form.Group>
+                                    <Form.Group className="mb-3" controlId="formFile">
+                                        <Form.Label>Film Posteri (Opsiyonel)</Form.Label>
+                                        <Form.Control
+                                            type="file"
+                                            accept="image/*"
+                                            name="imageFile"
+                                            onChange={handleChange}
+                                            className="form-control-dark"
+                                        />
+                                    </Form.Group>
 
-                        <div className="submit-btn-wrapper">
-                            <Button variant="success" type="submit" size="lg">
-                                ➕ Ekle
-                            </Button>
-                        </div>
-                    </Form>
-                </Modal.Body>
-            </Modal>
-        </>
+                                    <div className="d-flex justify-content-center mt-4">
+                                        <Button
+                                            variant="success"
+                                            type="submit"
+                                            className="btn-add-movie rounded-pill px-4 px-md-5"
+                                        >
+                                            ➕ Ekle
+                                        </Button>
+                                    </div>
+                                </Form>
+                            </Card.Body>
+                        </Card>
+                    </Col>
+                </Row>
+            </Container>
+        </div>
     );
 };
 
